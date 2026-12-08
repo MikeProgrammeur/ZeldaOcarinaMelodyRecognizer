@@ -52,6 +52,7 @@ def waitForKey(key: str, timeout: int) -> bool:
         keyboard.unhook_all()
         
 def simulateSong(song_name : str, song_to_key_dict : Dict, print_log : bool = False) -> None:
+    """ This function simulate a sequence of keyboard input, temporally spaced by 200ms to ensure the emulator read it correctly """
     if print_log:
         print(f"playing the song {song_name}")
     sequence = song_to_key_dict.get(song_name)

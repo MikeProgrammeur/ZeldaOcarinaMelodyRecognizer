@@ -2,7 +2,7 @@ import numpy as np
 from math import gcd
 from scipy.ndimage import median_filter
 import scipy.signal as sig
-from skimage.filters import threshold_otsu
+# from skimage.filters import threshold_otsu
 
 import ruptures as rpt
 
@@ -89,7 +89,7 @@ PELT_MIN_SIZE = 3  # Minimum segment length in frames, one segment is 512/8000 =
 PELT_JUMP = 1  # Breakpoint search step, 1 achieves best accuracy
 PELT_PENALTY = 10  # Change point penalty
 
-MAX_SILENCE_DURATION = 1  # Maximum tolerated silence: 500 ms
+MAX_SILENCE_DURATION = 1  # Maximum tolerated silence in s
 
 MIDI_TONE_SILENCE_THRESHOLD = 60 # Every note below this threshold is going to be removed in the midi tone sequence before applying diff
 
