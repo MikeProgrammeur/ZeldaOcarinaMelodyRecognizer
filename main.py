@@ -6,7 +6,7 @@ import sys
 
 XBOX = True
 CONSOLE = '3DS'
-DEBUG = True  # Set to False to disable debug mode
+DEBUG = False
 
 if __name__ == "__main__":
     # [1] Build the list of scripts to run (validates CONSOLE before launching anything)

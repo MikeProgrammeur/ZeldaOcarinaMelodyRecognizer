@@ -1,35 +1,37 @@
 ⚠️WORK IN PROGRESS⚠️
 
-# 🧝 Zelda Ocarina Melody Recognizer 🎤🎶​
+# 🧝 Zelda Ocarina Melody Recognizer 🎤🎶
 ## Intro
-The new remake of Legend of Zelda Ocarina of Time on Nintendo Switch 2 added a feature allowing the player to sing in real life in order to play ocarina in game. You can hum, sing or whistle according to the trailer. Given that I have no Switch 2 nor good PC, I am building a cheap and old fashioned melody recognizer that uses the PC microphone and no deep learning to recognize one of the 12 melodies from the game. The algorithm is tailored to work with whistle and real instruments because tone estimation is quite hard for huming, especially without modern machine learning.\
-The idea is that you launch Zelda OOT on your favourite emulator and simultaneously you run the main python script that listens through the microphone constantly, if the loop recognize a song, then a sequence of synthetic input is executed and therefore detected by the emulator, this way you can ✨control the game, with your voice✨.
+The new remake of *The Legend of Zelda: Ocarina of Time* on Nintendo Switch 2 added a feature allowing the player to sing in real life in order to play the ocarina in-game. According to the trailer, you can hum, sing, or whistle. Given that I have neither a Switch 2 nor a high-end PC, I am building a cheap, old-fashioned melody recognizer that uses a standard PC microphone and no deep learning to recognize the 12 melodies from the game. The algorithm is tailored to work with whistling and real instruments, since pitch estimation for humming is quite difficult without modern machine learning.\
+The idea is simple: you launch *Zelda: OoT* on your favorite emulator and simultaneously run the main Python script, which constantly listens through your microphone. Whenever the loop recognizes a song, a sequence of synthetic inputs is executed and picked up by the emulator this way, you can ✨control the game with your voice✨.
 
-I want to precise that AI help me, but only online chatbot for hints or for small parts of function. No agent or code assistant like codex or Claude code have been used, every single step and decision come from my mind. I coded for the pleasure of solving a problem, with the help of chatbot but I didn't watched an agent produce AI slop to fill my GitHub with another Repository.
+I want to clarify that AI helped me, though only through online chatbots for hints or small code snippets. No agents or coding assistants like Codex or Claude Code were used; every single step and decision came from my own head. I coded this for the pleasure of solving a problem with a bit of help from a chatbot, not to watch an agent produce AI slop just to fill my GitHub with another repository.
 
 # Tutorial
 ## Run the python files
-
+Use Python to run `main.py`. Depending on the emulator and controller you use, edit the constant values at the top of the file:\
+`XBOX` must be `True` if you use an Xbox controller, or `False` if you use a keyboard.\
+`CONSOLE` must be `'N64'` if you use Project64, or `'3DS'` if you use Citra.
 
 ## Ocarina Tabs
-I have not found an image with all the 12 ocarina melodies from Zelda Ocarina of Time, I have found some vibe coded website with some melodies well organized but never all 12 at the same place.
-So I decided to create my own sheet, you can find it at this path `OcarinaTabs/The Legend of Zelda Ocarina of Time - Ocarina Melodies.jpg`, I used [4] and paint.net to create the visual, the ocarina tabs are found at [5].\
-Here is the ocarina cheat sheet :
+I couldn't find a single image containing all 12 ocarina melodies from *Zelda: Ocarina of Time* I found a few vibe-coded websites with some well-organized melodies, but never all 12 in one place.
+So I decided to make my own cheat sheet. You can find it at `OcarinaTabs/The Legend of Zelda Ocarina of Time - Ocarina Melodies.jpg`. I used the Ocarina-tabs editor [[1]] and Paint.NET to create the visual, using the tabs found at [[2]].\
+Here is the ocarina cheat sheet:
 
 <p align="center">
-  <img src="./Tuto/The Legend of Zelda Ocarina of Time - Ocarina Melodies.jpg" alt="Description" width="600">
+  <img src="./Tuto/The Legend of Zelda Ocarina of Time - Ocarina Melodies.jpg" alt="Tabs for the 12 ocarina melodies from Zelda Ocarina of Time" width="600">
   <br>
-  <em>Figure : Tabs for the 12 ocarina melodies from Zelda Ocarina of Time.</em>
+  <em>Figure: Tabs for the 12 ocarina melodies from Zelda Ocarina of Time.</em>
 </p>
 
 ## Python requirements
-The python version I use is Python 3.12.5
-TODO : maybe a requirement.txt?
-pygame, scipy, numpy, sounddevice, pyautogui, keyboard
+I developed this project using **Python 3.12.5**.
+TODO: add a `requirements.txt`?
+Required packages: `pygame`, `scipy`, `numpy`, `sounddevice`, `pyautogui`, `keyboard`
 
 ## Input configuration
 
-Simulating inputs is a little tricky, especially when using a controller. This project uses [PyAutoGUI](https://pyautogui.readthedocs.io/) to simulate keyboard presses. This approach is simple and cross-platform, and works directly with most emulators.
+Simulating inputs is a little tricky, especially when using a controller. This project uses [PyAutoGUI](https://pyautogui.readthedocs.io/) to simulate keyboard presses. This approach is simple, cross-platform, and works directly with most emulators.
 
 There are two possible configurations:
 
@@ -37,7 +39,7 @@ There are two possible configurations:
 
 If you play using a keyboard, no additional script is required.
 
-The project maps N64 buttons to keyboard keys through `keyConfiguration.json`. You simply need to configure your emulator so that each N64 button is associated with the corresponding keyboard key.
+The project maps N64 buttons to keyboard keys through `keyConfiguration.json`. You simply need to configure your emulator so that each N64 button is bound to the corresponding keyboard key.
 
 The default mapping is:
 
@@ -47,135 +49,139 @@ The default mapping is:
 |    C-Up    |      A     |          `x`         |
 |   C-Right  |      Y     |          `b`         |
 |   C-Down   |      R     |          `e`         |
-|   C-Left   |      X     |          `v`         |  
+|   C-Left   |      X     |          `v`         |
 
-*Default mapping between N64 buttons, 3DS buttons and keyboard keys.*
+*Default mapping between N64 buttons, 3DS buttons, and keyboard keys.*
 
 You can customize these keys by editing `keyConfiguration.json`. If you do so, remember to update your emulator's input configuration accordingly.
 
-The JSON file defines the mapping between N64 buttons and keyboard keys. If you are using a 3DS emulator such as Citra, use the table above to identify the corresponding 3DS buttons.
+The JSON file defines the mapping between N64 buttons and keyboard keys. If you are using a 3DS emulator such as Citra, refer to the table above to identify the corresponding 3DS buttons.
 
-### Using an Xbox controller with Citra
+### Using an Xbox controller
 
-If you prefer using an Xbox controller, you can run the additional script:
+If you prefer using an Xbox controller, `main.py` will run an additional script in parallel:
 
 ```bash
-python xboxToCitraSynthInput.py
+xboxToCitraSynthInput.py
+```
+or
+```bash
+xboxToProject64SynthInput.py
 ```
 
 This script runs in the background and listens for five specific Xbox controller inputs:
 
-- A mapped to A(3DS)
-- X mapped to Y(3DS)
-- Y mapped to X(3DS)
-- LT (Left Trigger) mapped to L(3DS)
-- RT (Right Trigger) mapped to R(3DS)
+#### In Citra
+
+- `A` mapped to `A` (3DS)
+- `X` mapped to `Y` (3DS)
+- `Y` mapped to `X` (3DS)
+- `LT` (Left Trigger) mapped to `L` (3DS)
+- `RT` (Right Trigger) mapped to `R` (3DS)
 
 Whenever one of these buttons is pressed, the script translates it into the corresponding keyboard key and sends that key to Citra using PyAutoGUI.
 
-These synthetic inputs need to be reported in Citra emulator. My default configuration is illustrated below:
+These synthetic inputs need to be configured in Citra. My default setup is illustrated below:
 
-<p align="center">   
-  <img src="./Tuto/CitraInputConfigurationLabelled.png" alt="Citra Xbox controller input configuration" width="600">   
-  <br>   
-  <em>Figure: Xbox controller configuration in Citra.</em> 
+<p align="center">
+  <img src="./Tuto/CitraInputConfigurationLabelled.png" alt="Citra Xbox controller input configuration" width="600">
+  <br>
+  <em>Figure 1: Xbox controller configuration in Citra.</em>
 </p>
 
-There is no need to emulate the entire controller. The script only handles the five buttons used to play the Ocarina. The analog sticks, D-pad and other controls can still be handled directly by Citra.
+#### In Project64
+
+TODO
+
+#### Remarks
+
+There is no need to emulate the entire controller. The script only handles the five buttons used to play the Ocarina. The analog sticks, D-pad, and other controls can still be handled directly by Citra.
 
 This is actually preferable: analog sticks provide continuous analog input, whereas Ocarina notes are discrete button presses. There is no benefit in routing analog controls through a keyboard-emulation layer.
 
 **Customizing the Xbox mapping**
 
-If you want to change which Xbox buttons trigger Ocarina notes, edit `xboxToCitraSynthInput.py`.
+If you want to change which Xbox buttons trigger Ocarina notes, edit `xboxToCitraSynthInput.py` or `xboxToProject64SynthInput.py`.
 
-If you also want to change the intermediary keyboard keys, you must update both:
+If you also want to change the intermediary keyboard keys, you must update:
 
-1. `xboxToCitraSynthInput.py`
-2. `keyConfiguration.json`
+`keyConfiguration.json`
 
-Make sure that Citra is configured to associate those keyboard keys with the correct buttons.
+Make sure the emulator is configured to bind those keyboard keys to the right buttons.
 
-**Important:** Keep Citra focused while using PyAutoGUI, since simulated keyboard events are sent to the active window. Also make sure the five physical controller buttons used by the script are not independently bound to conflicting Ocarina inputs in Citra.
-
-### Other emulators
-
-Currently, the Xbox controller bridge is implemented specifically for Citra.
-
-A `xboxToProject64SynthInput.py` script would be needed to support the same controller workflow with Project64.
-
+**Important:** Keep the emulator window focused while using PyAutoGUI, since simulated keyboard events are sent to the active window. Also make sure the five physical controller buttons handled by the script are not independently bound to conflicting Ocarina inputs in the emulator. Finally, make sure your controller is connected *before* you run the Python script, because Pygame only initializes the joystick once, at startup.
 
 ## Research and development
 ### Algorithm sketching
 #### Note sequence estimation
-In this section I am going to briefly explain how the algortihm works and tell you which .ipynb notebook you should read and in which order, especially if you want to understand deeply how I came to the final algorithm and how I developed it.\
-First of all I recorded myself whistleling the Zelda Lullaby (`Data/ZeldaLullabyForPoc/ZeldaLullabyWhistle.m4a`), and I made the notebook ZeldaLullabySungAndWhistledAnalysis.ipynb. (All the audio I produced is in .wav format cause ffmpeg and python do not agree on working together on my laptop, maybe the problem is the guy between the keyboard and the screen 🤔).\
-This notebook is the core of my research, the goal was to make an algorithm that works on this melody, but with enough tunable parameters so it can work on every melodies.\
-The first step consists of cleaning the audio signal, by setting to a true zero value every silence in the recording. By doing that we ensure that no extrapolated note is recognized during a silence.\
-Then the goal is to turn the temporal signal into a frequential signal and identify the prevalent frequency at each time, in reality the frequency can not be estimated at each time due to Heisenberg inequality, however we can still estimate it on short periods.\
-Basically we a going to take some small chunk of the signal and perform a FFT on it, this is exaclty the behavior of Short Time Fourier Transform. Then for a temporal chunk we are simply going to take the argmax of its Fourier Transform, we will consider this frequency as the pitch for the whole chunk. If chunk are small enough saying that the frequency is constant during the chunk is not a huge approximation. We do this for every single temporal chunk. This gives a time series of pitches.\
-After this rough pitch extraction we will clean it a bit, first we convet it to midi and then we apply a median filtering to remove pikes and inacurate classifications. We convert it to midi so the difference between two notes is always the same, no matter which octave they belong to.\
-Now we basically have a piecewise constant signal and we want to detect the index of the break points between the different plateaus. To do so we use the python Library called Rupture [1]. This will cleverly detect frequency changes, we just have to take the average of the estimated pitch between each pair of consequent break points and this is how we go from an audio signal to a sequence of notes.
-If there is a silence between two breakpoints, it will be represented by a frequency of 0 (by the averaging operation). A silence is only kept if its duration is greater than a certain constant (1 second atm), if so we have a tone of 0 in list of tones. We are doing this, because we want that when the player does a small silence in its melody this doenst parasite the tone sequence by putting a 0 that will ruin the pointwise loss computation.\
+In this section, I will briefly explain how the algorithm works and which `.py` files to read if you want to dig deeper into how I developed and reached the final version.\
+First, I recorded myself whistling all 12 melodies, stored in `Data/AllSongWhistled/m4a/*`. (All the audio I produced is actually in `.wav` format because FFmpeg and Python refuse to get along on my laptop, maybe the problem is the guy between the keyboard and the screen 🤔.)\
+The first step consists of cleaning the audio signal by setting every silent section of the recording to a true zero. This guarantees that no phantom notes are extrapolated during silences. To achieve this, we find the signal's peak amplitude and zero out any sample below a small percentage of that peak. Of course, we compute an envelope of the waveform before applying this threshold, because even a high-amplitude sine wave crosses zero twice every period.\
+Next, the goal is to transform the time-domain signal into the frequency domain and identify the dominant frequency at each moment. In practice, frequency cannot be estimated at an exact instant due to the Heisenberg uncertainty principle (the time–frequency trade-off), so we estimate it over short time windows instead.\
+Specifically, we slice the signal into small chunks and compute an FFT on each, which is exactly what a Short-Time Fourier Transform (STFT) does. For each time chunk, we simply take the `argmax` of its Fourier Transform and treat that frequency as the pitch for the entire chunk. As long as the chunks are short enough, assuming a constant pitch within each chunk is a reasonable approximation. Doing this across all chunks gives us a time series of pitches.\
+After this rough pitch extraction, we clean the series: first we convert frequencies to MIDI note numbers, then we apply a median filter to remove spikes and misclassifications. Converting to MIDI ensures that the distance between two notes is always the same regardless of which octave they are played in.\
+At this point, we essentially have a piecewise-constant signal and want to find the indices of the breakpoints between plateaus. For this, we use the Python library `ruptures` [[3]]. It detects frequency shifts cleanly, so we just take the average estimated pitch between each pair of consecutive breakpoints and that is how we turn raw audio into a sequence of notes.
+If there is a silence between two breakpoints, its averaged value will be `0`. A silence is only kept in the note sequence if its duration exceeds a given threshold (currently 1 second). We do this so that brief pauses in the player's melody don't inject unwanted zeros that would throw off the pointwise loss calculation.
 
 #### Melody comparison
-The original goal was to know if the audio contains a known melody, fortunately it is easier to identify it in a sequence of note rather than in a raw audio signal.\
-We need to have a list of the 12 songs, [2] lists those melody as sequences of N64 Controller Button, the following image from [3] shows the conversion from N64 Button to tone :
+Our goal is to determine whether the audio contains a known melody, fortunately it is much easier to match a melody in a sequence of notes than in raw audio.\
+First, we need a reference list of the 12 songs. Zelda Dungeon [[4]] lists each melody as a sequence of N64 controller buttons, and the figure below from Zelda Wiki [[5]] shows how those N64 buttons map to musical pitches:
 
 <p align="center">
-  <img src="https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/c5/Ootpitches.png" alt="Description" width="600">
+  <img src="https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/c5/Ootpitches.png" alt="Conversion from N64 buttons to musical pitches" width="600">
   <br>
-  <em>Figure 1: Conversion N64 Button to tone.</em>
+  <em>Figure 2: Conversion from N64 buttons to musical pitches.</em>
 </p>
 
-I stored those melody names paired with the note sequence into a dictionary. I have done that in the notebook ocarinaMelodies.ipynb, then I converted this sequences of N64 buttons into different formats : English notation, Fixed Do key notation, Hz and MIDI. All those converted song were also stored into corresponding dictionaries in the notebook.\
-Finally I exported all the produced dictionaries as text and paste them into the file songDictionaries.py, this way if I want to get the melodies in any format I don't need to compute it I can simply use `from songDictionaries import {The dictionary I need}`.\
-Actually I created one more dictionary the differentiate of MIDI melodies.\
-Instead of matching the exact sequence of MIDI notes, we compare the sequence of pitch intervals (MIDI note differences), making the recognition invariant to the absolute pitch of the performance.\
-To detect a melody in a sequence of notes we just do a sliding window on the sequence and compute the norm of (subsequence - melody), I tried different losses/norm such as mae, rmse, max and huber.\
-Then among all widows we take the one which has the lowest loss and we repeat this for every melody tone diff.\
-Before comparing this score with a threshold we scale it by a coefficient that depends on the songwe are currently looking for, because some song are naturally easier to sing, leading to lower errors. \
-Finally, given that we scaled the errors we can look for the lowest among all the 12 melodies, then compare it to a common threshold to decide wether there is a melody played or not.
+In the notebook `ocarinaMelodies.ipynb`, I stored each melody name paired with its N64 button sequence in a dictionary, then converted those sequences into several formats: English note notation, Fixed Do notation, Hz, and MIDI. All converted melodies were stored in their own dictionaries.\
+Finally, I exported those dictionaries into `songDictionaries.py`, so whenever I need the melodies in any format, I don't have to recompute them, I can simply run `from songDictionaries import {dictionary_name}`.\
+I also created one extra dictionary containing the first-order differences (derivatives) of the MIDI melodies.\
+Instead of matching exact MIDI notes, we compare sequences of pitch intervals (differences between consecutive MIDI notes), which makes recognition invariant to the absolute pitch (key) the player whistles in.\
+To detect a melody inside a note sequence, we slide a window over the sequence and compute the norm of `(subsequence - melody)`. I experimented with several losses/norms, including MAE, RMSE, max error, and Huber loss.\
+For each melody's pitch-interval sequence, we keep the window with the lowest loss. Before comparing that score against a threshold, we scale it by a song-specific coefficient, because some melodies are naturally easier to whistle/sing and consistently yield lower errors.\
+Finally, once the errors are scaled, we pick the lowest score among all 12 melodies and compare it to a common threshold to decide whether a valid melody was played.
 
 ### Algorithm tuning and integration tests
-To tune algorithm easily I choosed to every parameters as constants (in capital letters) at the beginning of each python files.
+To make tuning easy, I defined all parameters as uppercase constants at the top of each Python file.
 
-In terms of integration tests, I wrote one python file : `test_MelodyDetectionAlgorithm.py` that has the prefix 'test' so it can work with pytest. This file basically runs the detection and identification algorithms on 12 .wav files corresponding to every single melody present in the game. The script check every pre-recorded song and ensure the right melody is detected.
+For integration testing, I wrote `test_MelodyDetectionAlgorithm.py` (prefixed with `test_` so `pytest` discovers it automatically). It runs the detection and identification pipeline on 12 pre-recorded `.wav` files, one for every melody in the game and asserts that each song is correctly identified.
 
-### Development of main.py
+### Development of `main.py`
+`main.py` is a lightweight launcher that runs the other Python scripts in parallel.
+In all configurations, it runs `mainListening.py`, which continuously listens to the computer's microphone; if a melody is recognized and the player confirms it by pressing Space, a sequence of synthetic keyboard inputs is sent to the emulator.
+If you use a controller, `main.py` also launches `xboxToCitraSynthInput.py` or `xboxToProject64SynthInput.py`, which reads the five Xbox buttons used for the ocarina and instantly translates them into the keyboard inputs expected by the emulator.\
+`mainListening.py` doesn't handle the signal-processing math itself, it manages audio capture and orchestration.\
+Rather than processing a continuous audio stream directly, I built a loop that records chunks of duration `T` (currently 2 seconds) using [Sounddevice](https://pypi.org/project/sounddevice/) and pushes each amplitude array into a fixed-size queue of length `n` (currently 6).\
+This gives us a rolling buffer of `n * T` seconds on which we run the note sequence estimation and melody comparison algorithms described above.\
+If a song is recognized, the script waits for a set window (currently 5 seconds) for the player to confirm it by pressing a key (currently Space). Once confirmed, it uses [PyAutoGUI](https://pyautogui.readthedocs.io/) to play the song in-game and clears the queue so the same performance isn't recognized twice.
+
+### Summary
+Overall, the workflow is straightforward: `main.py` launches `mainListening.py` along with the Xbox controller input bridge (`xboxTo***SynthInput.py`) when needed.
+`mainListening.py` records audio and keeps the last `n * T` seconds in a rolling queue. It calls `utils/toneSequenceEstimation` to turn the audio signal into a list of MIDI notes. That list is differentiated and compared via a sliding window against the differentiated MIDI sequences of the 12 Zelda melodies stored in `utils/songDictionaries`. If a window scores below the error threshold (and the player confirms), `utils/keyboardInterraction` simulates the sequence of keyboard inputs read by the emulator to play the song.
 
 # Credits
 ## Bibliography
-[1] Rupture python library : https://github.com/deepcharles/ruptures, btw I had the opportunity to attend Charles Truong's tutorials during my studies, I highly recommend that you check out his work.
+- [[1]] Ocarina-tabs editor: https://panzi.github.io/ocarina_tabs/
+- [[2]] Game melodies ocarina tabs: https://traxitabs.tumblr.com/search/requiem
+- [[3]] `ruptures` Python library: https://github.com/deepcharles/ruptures *(btw, I had the opportunity to attend Charles Truong's tutorials during my studies, I highly recommend checking out his work)*
+- [[4]] Ocarina melodies in-game button sequences: https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Songs
+- [[5]] Conversion from in-game buttons to pitches: https://zelda.fandom.com/wiki/Ocarina_of_Time_(Item)
+- [[6]] Ocarina C5-tone sample: https://freewavesamples.com/kawai-k5000w-ocarina-c5
+- [[7]] Zelda sound effects: https://noproblo.dayjo.org/zeldasounds/
 
-[2] Ocarina melodies in-game button sequences : https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Songs.
+[1]: https://panzi.github.io/ocarina_tabs/
+[2]: https://traxitabs.tumblr.com/search/requiem
+[3]: https://github.com/deepcharles/ruptures
+[4]: https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Songs
+[5]: https://zelda.fandom.com/wiki/Ocarina_of_Time_(Item)
+[6]: https://freewavesamples.com/kawai-k5000w-ocarina-c5
+[7]: https://noproblo.dayjo.org/zeldasounds/
 
-[3] Conversion from in game button to tone : https://zelda.fandom.com/wiki/Ocarina_of_Time_(Item).
-
-[4] Ocarina-tabs editor : https://panzi.github.io/ocarina_tabs/.
-
-[5] Game's melodies Ocarina-tabs : https://traxitabs.tumblr.com/search/requiem.
-
-[] Ocarina C5-tone sample : https://freewavesamples.com/kawai-k5000w-ocarina-c5.
-
-[] Zelda sound effects : https://noproblo.dayjo.org/zeldasounds/.
-
-
-
-
-
-
-## My personnal contributions :
-readme.md
-
-*.py
-
-*.ipynb
-
-/utils/*.py
-
-Data/ZeldaLullabyForPoc/* 
-
-Data/AllSongsWhistled/*
-
-Tuto/* (The work is mine but I used a tool from github to produce it, if you want more informations, look at OcarinaTabs/Infos.txt)
+## My personal contributions
+- `readme.md`
+- `*.py`
+- `*.ipynb`
+- `/utils/*.py`
+- `Data/ZeldaLullabyForPoc/*`
+- `Data/AllSongsWhistled/*`
+- `Tuto/*` *(The work is mine, though I used a GitHub tool to generate the tabs; see `OcarinaTabs/Infos.txt` for details)*

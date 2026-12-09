@@ -32,6 +32,8 @@ CHUNK_DURATION = 2 # Duration of one chunk in seconds, the program is an infinit
 CHUNK_DURATION_MS = int(CHUNK_DURATION*1000)
 AUDIO_BUFFER_SIZE = 3
 
+VALIDATION_WAITING_TIME = int(5) # the time we wait for the player to validate a song recongized by the algorithm, in seconds
+
 FRENCH = True
 
 # ------------------- DEBUG CONFIG -------------------
@@ -137,7 +139,6 @@ try:
         while True:
             computation_start = time.time()
             if audio_buffer_queue:
-                print("New 2s chunk")
                 # estimated_pitch_midi_diff = estimate_melody_diff(signal=np.concatenate(audio_buffer_queue), sample_rate=SAMPLE_RATE)
                 if DEBUG:
                     estimated_pitch_midi_diff, debug = estimate_melody_diff(
@@ -145,7 +146,6 @@ try:
                         sample_rate=SAMPLE_RATE,
                         return_debug=True
                     )
-                    #print(estimated_pitch_midi_diff)
                 else:
                     estimated_pitch_midi_diff = estimate_melody_diff(
                         signal=np.concatenate(audio_buffer_queue),
@@ -157,28 +157,28 @@ try:
                     print(f"The melody {identified_melody_name} has been recognized with an error of {identified_melody_score}")
                     soundEffectCorrect.play()
                     # A song is recognized we launch the song confirmation routine :
-                    print(f"Waiting for confirmation : you have 5 seconds to press {confirm_song_key}")
-                    confirmation_key_pressed = waitForKey(confirm_song_key, 5000) 
+                    print(f"Waiting for confirmation : you have {VALIDATION_WAITING_TIME} seconds to press {confirm_song_key}")
+                    confirmation_key_pressed = waitForKey(confirm_song_key, VALIDATION_WAITING_TIME*1000) 
                     if confirmation_key_pressed: # we simulate the song
                         try:
                             simulateSong(identified_melody_name, song_to_key_dict)
                         except:
                             print(f"The song {identified_melody_name} can not be played")
                     else :
-                        print("Time limit reached, song playing will be cancelled")
+                        print("Time limit for confirmation reached, song playing will be cancelled")
                         soundEffectError.play()
-                    # If a song is recognized we empty the buffer t ensure we don not detect several times the same melody
+                    # If a song is recognized we empty the buffer to ensure we do not detect several times the same melody
                     audio_buffer_queue = []
                         
                     
-                if DEBUG and audio_buffer_queue:
+                if DEBUG and audio_buffer_queue: # some terminal debug outputs
+                    print("New 2s chunk")
                     print(int(1000*np.max(audio_buffer_queue[0]))/1000)
                     update_plot(np.concatenate(audio_buffer_queue), SAMPLE_RATE, debug)
                     
+            # The following block of lines checks if the computation duration is higher than the duration of block recorded by sounddevice, if so we will unfortunately loose some audio, else we sleep for the remaining duration
             computation_stop = time.time()
-            
             computation_time_ms = int(1000*(computation_stop - computation_start))
-            
             if computation_time_ms > CHUNK_DURATION_MS:
                 print(f"No sounddevice.sleep because the chunk duration is {CHUNK_DURATION_MS}ms and the computation took {computation_time_ms}ms, WARNING we lost {computation_time_ms-CHUNK_DURATION_MS} RECOMMENDATION increase chunk duration or reduce algorithm computational costs")
             else:

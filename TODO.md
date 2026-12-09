@@ -13,9 +13,9 @@
 [x] Write a new main that calls melody detection and controller listener in parallel
 
 ## Priority
-[] Change the main script from permanent listening, to press-to-listen (click space to begin recording, click space to stop, click enter to accept the suggested song for example)
 [] Write the xboxToProject64SynthInput.py file
 [] Finish the section R&D details in the readme
+[] Tune algorithm parameters to increase accuracy
 
 ## Bonus
 [] Create a fancy app for key configuration
